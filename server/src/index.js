@@ -24,6 +24,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/applications', applicationRoutes);
 
-app.listen(PORT, () => {
-  console.log(`CareerHub API server running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`CareerHub API server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
